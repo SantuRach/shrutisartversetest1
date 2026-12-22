@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shruti’s Artverse</title>
+<meta name="claude:search" content="An artist portfolio website called Shruti’s Artverse. Visitors browse a filterable painting gallery, read about the artist and find contact details. It has a gallery-wall layout with placeholder artwork.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5fb;--card:#fff;--ink:#201c45;--soft:#5a567a;--accent:#3d35a8;--on:#fff;--gold:#e5a032;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17152c;--card:#221f3f;--ink:#eeecff;--soft:#b6b2d6;--accent:#b4adff;--on:#17152c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17152c;--card:#221f3f;--ink:#eeecff;--soft:#b6b2d6;--accent:#b4adff;--on:#17152c;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Karla,sans-serif}
+h1,h2,h3{font-family:Gloock,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.6rem,7vw,5rem)}h2{font-size:2.1rem;margin-bottom:16px}
+a{color:var(--accent)}
+nav,section,footer{max-width:1080px;margin:auto;padding:24px 20px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+nav b{font:1.4rem Gloock,serif;margin-right:auto}
+nav a{text-decoration:none;color:var(--ink)}
+section{padding-block:56px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}
+.btn,button{display:inline-block;font:700 1rem Karla,sans-serif;padding:10px 20px;border:2px solid var(--accent);background:none;color:var(--accent);text-decoration:none;cursor:pointer;border-radius:30px}
+.btn,button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+.wall{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.art{border:10px solid var(--card);outline:1px solid var(--gold);background-size:cover;background-position:center;aspect-ratio:4/5}
+.wall .art:first-child{grid-row:span 2;aspect-ratio:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px;margin-top:24px}
+.grid h3{margin-top:10px}.grid p{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+footer{color:var(--soft);border-top:1px solid var(--gold)}
+</style>
+</head>
+<body>
+<nav><b>Shruti’s Artverse</b><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#events">Events</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></nav>
+
+<section class="two">
+<div><h1>A little universe, painted by hand</h1><p style="margin:20px 0">Original paintings by Shruti: folk, botanical, landscape and abstract work.</p><a class="btn" href="#portfolio">View artwork</a></div>
+<div class="wall" id="wall" aria-hidden="true"></div>
+</section>
+
+<section id="about"><h2>Meet the artist</h2><p style="max-width:65ch">I’m Shruti, and Artverse is where my colours, stories and experiments live. Every piece begins with something I have seen or felt, and grows from there. I enjoy moving between styles, from detailed folk patterns to open skies.</p></section>
+
+<section id="portfolio"><h2>Portfolio</h2><div class="row" id="filters"></div><div class="grid" id="grid"></div></section>
+
+<section id="events"><h2>Events</h2><p>Exhibitions and workshops will be announced here.</p></section>
+
+<section id="achievements"><h2>Achievements</h2><p>Awards and certificates will be added here.</p></section>
+
+<section id="contact"><h2>Let’s create something together</h2><p style="margin-bottom:20px">For commissions, collaborations or questions about a painting, write to me.</p><a class="btn" href="mailto:hello@example.com">Email Shruti</a></section>
+
+<footer>© 2026 Shruti’s Artverse</footer>
+
+<script>
+// Replace with your paintings. Add img:"data or file path" to show a photo.
+const works=[
+{t:"Peacock at dawn",c:"Folk",a:"#146b75",b:"#e5a032"},
+{t:"Monsoon leaves",c:"Botanical",a:"#1f5c3a",b:"#b9d86a"},
+{t:"Evening hills",c:"Landscape",a:"#3d35a8",b:"#f08a6b"},
+{t:"Inner orbit",c:"Abstract",a:"#8a2868",b:"#4cc3d9"},
+{t:"Village song",c:"Folk",a:"#a8322d",b:"#f4c95d"},
+{t:"Still shore",c:"Landscape",a:"#1d4f91",b:"#f2d7b0"}];
+const bg=w=>w.img?`url("${w.img}")`:`radial-gradient(circle at 70% 25%,${w.b} 0 18%,transparent 19%),linear-gradient(160deg,${w.a},${w.b})`;
+function art(w){const d=document.createElement("div");d.className="art";d.style.backgroundImage=bg(w);return d}
+const $=id=>document.getElementById(id);
+works.slice(0,3).forEach(w=>$("wall").append(art(w)));
+function show(cat){
+$("grid").replaceChildren(...works.filter(w=>cat==="All"||w.c===cat).map(w=>{const f=document.createElement("article");const p=art(w);p.setAttribute("role","img");p.setAttribute("aria-label",w.t);f.append(p);f.insertAdjacentHTML("beforeend",`<h3>${w.t}</h3><p>${w.c}</p>`);return f}));
+[...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===cat))}
+["All",...new Set(works.map(w=>w.c))].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>show(c);$("filters").append(b)});
+show("All");
+</script>
+</body>
+</html>
