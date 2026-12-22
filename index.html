@@ -38,7 +38,7 @@ footer{color:var(--soft);border-top:1px solid var(--gold)}
 <nav><b>Shruti’s Artverse</b><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#events">Events</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></nav>
 
 <section class="two">
-<div><h1>A little universe, painted by hand</h1><p style="margin:20px 0">Original paintings by Shruti: folk, botanical, landscape and abstract work.</p><a class="btn" href="#portfolio">View artwork</a></div>
+<div><h1>A little universe, painted by hand</h1><p style="margin:20px 0">Original paintings by Shruti: Solo, Family, Friends, Devotional and Nature work.</p><a class="btn" href="#portfolio">View artwork</a></div>
 <div class="wall" id="wall" aria-hidden="true"></div>
 </section>
 
@@ -62,7 +62,8 @@ const works=[
 {t:"Picture3",c:"Solo",a:"#3d35a8",b:"#f08a6b"},
 {t:"Picture4",c:"Nature",a:"#8a2868",b:"#4cc3d9"},
 {t:"Picture5",c:"Family",a:"#a8322d",b:"#f4c95d"},
-{t:"Picture6",c:"Solo",a:"#1d4f91",b:"#f2d7b0"}];
+{t:"Picture6",c:"Solo",a:"#1d4f91",b:"#f2d7b0"},
+{t:"Picture7",c:"Devotional",a:"#1d4f91",b:"#f2d7b0"}];
 const bg=w=>w.img?`url("${w.img}")`:`radial-gradient(circle at 70% 25%,${w.b} 0 18%,transparent 19%),linear-gradient(160deg,${w.a},${w.b})`;
 function art(w){const d=document.createElement("div");d.className="art";d.style.backgroundImage=bg(w);return d}
 const $=id=>document.getElementById(id);
