@@ -57,12 +57,12 @@ footer{color:var(--soft);border-top:1px solid var(--gold)}
 <script>
 // Replace with your paintings. Add img:"data or file path" to show a photo.
 const works=[
-{t:"Peacock at dawn",c:"Folk",a:"#146b75",b:"#e5a032"},
-{t:"Monsoon leaves",c:"Botanical",a:"#1f5c3a",b:"#b9d86a"},
-{t:"Evening hills",c:"Landscape",a:"#3d35a8",b:"#f08a6b"},
-{t:"Inner orbit",c:"Abstract",a:"#8a2868",b:"#4cc3d9"},
-{t:"Village song",c:"Folk",a:"#a8322d",b:"#f4c95d"},
-{t:"Still shore",c:"Landscape",a:"#1d4f91",b:"#f2d7b0"}];
+{t:"Picture1",c:"Friends",a:"#146b75",b:"#e5a032"},
+{t:"Picture2",c:"Family",a:"#1f5c3a",b:"#b9d86a"},
+{t:"Picture3",c:"Solo",a:"#3d35a8",b:"#f08a6b"},
+{t:"Picture4",c:"Nature",a:"#8a2868",b:"#4cc3d9"},
+{t:"Picture5",c:"Family",a:"#a8322d",b:"#f4c95d"},
+{t:"Picture6",c:"Solo",a:"#1d4f91",b:"#f2d7b0"}];
 const bg=w=>w.img?`url("${w.img}")`:`radial-gradient(circle at 70% 25%,${w.b} 0 18%,transparent 19%),linear-gradient(160deg,${w.a},${w.b})`;
 function art(w){const d=document.createElement("div");d.className="art";d.style.backgroundImage=bg(w);return d}
 const $=id=>document.getElementById(id);
